@@ -1,0 +1,27 @@
+{
+  "dataset": "existing IEEE-CIS chronological holdout",
+  "model": "xgb-ieee-v1",
+  "rows": 118108,
+  "frauds": 4064,
+  "ranking": {
+    "pr_auc": 0.462547,
+    "k_flagged": 1181,
+    "tp_at_k": 1024,
+    "total_fraud": 4064,
+    "precision_at_1pct": 0.867062,
+    "recall_at_1pct": 0.251969
+  },
+  "validation_threshold_on_test": {
+    "threshold": 0.355005,
+    "total_cost": 194620,
+    "cost_per_tx": 1.6478,
+    "tp": 2733,
+    "fp": 12304,
+    "fn": 1331,
+    "tn": 101740,
+    "alert_rate": 0.127316,
+    "precision": 0.181752,
+    "recall": 0.67249
+  },
+  "ranking_matches_recorded": true
+}

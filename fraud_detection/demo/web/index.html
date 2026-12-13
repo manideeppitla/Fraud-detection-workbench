@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fraud Detection · Analyst Workbench</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
+<body><div class="shell">
+<header><a class="brand" href="/"><span class="mark" aria-hidden="true">◎</span> Fraud Detection</a><span class="badge">Local workbench</span></header>
+<main><section class="intro"><p class="eyebrow">MACHINE LEARNING / ANALYST WORKFLOW</p>
+<h1>From transaction<br>to <em>review.</em></h1>
+<p>Score a synthetic transaction with XGBoost, inspect the features behind the result, and record an analyst decision. The demo runs locally with generated data.</p>
+<nav aria-label="Page sections"><a href="#workbench">Open workbench</a><a href="#evidence">See test evidence</a><a href="/docs">API documentation</a></nav></section>
+<section id="workbench" class="workspace" aria-label="Live workbench">
+<article class="card"><p class="eyebrow">01 / LIVE SCORING</p><h2>Try a transaction</h2>
+<p class="muted">Choose a case or enter an amount in INR. The rupee display uses a fixed demo scale; no real customer information is needed.</p>
+<div class="examples"><button type="button" id="routine" class="secondary">Routine purchase</button><button type="button" id="review" class="secondary">Review example</button></div>
+<form id="score-form"><label>Amount <span class="unit">₹ INR</span><input id="amount" type="number" min="0.90" max="90000000" step="0.01" required></label><label>Product category<select id="product"><option value="W">W</option><option value="C">C</option><option value="H">H</option></select></label>
+<button id="score" type="submit">Score transaction</button></form>
+<p id="status" role="status" aria-live="polite">Connecting to the local API…</p><div id="scored" hidden></div></article>
+<article class="card"><div class="heading"><div><p class="eyebrow">02 / ANALYST QUEUE</p><h2>Review alerts</h2></div><button type="button" id="refresh" class="secondary">Refresh</button></div>
+<p class="muted">Alerts come from the same API and are ordered highest risk first. Decisions are saved for this demo session only.</p>
+<div id="queue" aria-live="polite"></div></article>
+</section>
+<section id="evidence"><p class="eyebrow">EVIDENCE / ORIGINAL IEEE-CIS RUN</p><h2>What the model caught</h2>
+<p class="muted">Historical held-out results from the original project. These numbers are not scores from the synthetic demo above.</p>
+<div id="metric-cards" class="metrics"></div>
+<div class="table-wrap" tabindex="0" aria-label="Compare original test results"><table><thead><tr><th>Model</th><th>Average precision</th><th>Precision @ 1%</th><th>Recall @ 1%</th></tr></thead><tbody id="metrics-table"></tbody></table></div>
+<p class="note" id="metric-note"></p></section>
+</main><footer>Manideep Pitla · ML engineering project <span>Local demo. Not a production fraud decision system.</span></footer>
+</div></body></html>

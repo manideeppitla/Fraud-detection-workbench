@@ -1,0 +1,57 @@
+seed: 42
+
+data:
+  train_transaction_path: "data/raw/train_transaction.csv"
+  train_identity_path: "data/raw/train_identity.csv"
+  processed_dir: "data/processed"
+  train_frac: 0.60
+  val_frac: 0.20
+  test_frac: 0.20
+  subsample_rows: null  # Set integer only if RAM constrained; null = full dataset
+  reference_start_date: "2017-12-01"
+
+features:
+  drop_high_missing_thresh: 0.90
+  max_categories: 100
+  causal_entity_col: "card1"
+  secondary_entity_col: "card_uid"
+
+models:
+  logistic_regression:
+    C_grid: [0.01, 0.1, 1.0]
+    max_iter: 500
+  random_forest:
+    n_estimators_grid: [100, 200]
+    max_depth_grid: [10, 14]
+    min_samples_leaf: 20
+    n_jobs: 4
+  xgboost:
+    n_estimators_grid: [200, 400]
+    max_depth_grid: [4, 6]
+    learning_rate_grid: [0.05, 0.1]
+    subsample: 0.8
+    colsample_bytree: 0.8
+    n_jobs: 4
+  isolation_forest:
+    n_estimators: 100
+    max_samples: 50000
+    contamination: 0.035
+    n_jobs: 4
+
+evaluation:
+  alert_rate: 0.01
+  missed_fraud_cost: 100.0
+  false_alarm_cost: 5.0
+  top_k_reasons: 3
+  shap_sample_size: 2000
+
+outputs:
+  results_dir: "results"
+  artifacts_dir: "artifacts"
+  metrics_path: "results/metrics.json"
+  drift_plot_path: "results/monthly_drift.png"
+  shap_plot_path: "results/shap_summary.png"
+  model_version: "xgb-ieee-v1"
+
+database:
+  default_url: "sqlite:///./data/fraud_detection.db"

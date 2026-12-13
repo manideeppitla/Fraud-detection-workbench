@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fraud Detection Workbench · Manideep Pitla</title>
+<meta name="description" content="Try a browser-based XGBoost fraud-scoring demo, see the review queue and explore the held-out IEEE-CIS benchmark.">
+<meta name="theme-color" content="#101f1b"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./workbench.css"><script type="module" src="./workbench.mjs"></script>
+</head><body><div class="shell">
+<header><span class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>Fraud Detection Workbench</span><span class="caps desktop">Manideep Pitla / ML portfolio</span></header>
+<main><section class="hero"><div><p class="caps accent">01 / APPLIED MACHINE LEARNING</p><h1>From transaction<br>to <em>review.</em></h1><p>When analysts can’t review every transaction, which ones should they look at first? Run a tiny XGBoost fraud model and see the decision process for yourself.</p><nav aria-label="Page sections"><a class="active" href="#demo">Try the live demo</a><a href="#results">View benchmark</a></nav></div><aside class="hero-card"><p class="caps accent">ORIGINAL STUDY</p><div><strong>590,540</strong><span>transactions across train, validation and test</span></div><div><strong>1%</strong><span>of test transactions routed to the ranked review queue</span></div><p>Historical IEEE-CIS results. The interactive demo uses synthetic data.</p></aside></section>
+<section id="demo"><div class="sectionhead"><div><p class="caps">02 / INTERACTIVE DEMO</p><h2>Score it. Review it.</h2></div><span class="tag">No installation or sign-in</span></div>
+<div class="columns"><article class="card"><h3>1. Score a transaction</h3><p>Choose a generated example. You can vary the amount and run it again.</p>
+<div class="choices" role="group" aria-label="Example selection"><button type="button" id="routine" aria-pressed="true">Routine purchase</button><button type="button" id="review" aria-pressed="false">Review example</button></div>
+<form id="scenario"><label for="amount">Example amount (₹ INR)</label><input id="amount" type="number" min="90" max="900000" step="0.01" required value="2475.00"><button class="primary" type="submit">Score transaction</button></form>
+<div id="decision" aria-live="polite"><p class="placeholder">Pick a case to see its score and the review threshold.</p></div>
+</article><article class="card"><div class="sectionhead compact"><h3>2. Review the queue</h3><button type="button" id="reset">Clear my demo</button></div><p>Flagged examples are listed here. Marks stay in this browser tab, including after a refresh.</p><div id="queue" aria-live="polite"></div></article></div>
+<p class="fine">Amounts are shown in INR using a fixed demo conversion, not a live rate. The public site runs a model trained on generated data in your browser. It does not send transaction inputs to a server. The local Python edition uses FastAPI, SQLite and TreeSHAP.</p></section>
+<section id="results"><p class="caps">03 / ORIGINAL EXPERIMENT</p><h2>What the model caught</h2><p>Separate IEEE-CIS held-out results. 118,108 test transactions included 4,064 labeled frauds.</p>
+<div class="results"><article><strong>86.7%</strong><span>precision in the top 1% review queue</span></article><article><strong>25.2%</strong><span>of all labeled fraud caught by that queue</span></article><article><strong>1,024</strong><span>frauds among 1,181 flagged transactions</span></article></div>
+<div class="tablewrap" tabindex="0" aria-label="Held-out model comparison"><table><thead><tr><th>Original test model</th><th>Average precision</th><th>Precision @ 1%</th><th>Recall @ 1%</th></tr></thead><tbody>
+<tr><td>Random ranking</td><td>0.035</td><td>3.3%</td><td>1.0%</td></tr>
+<tr><td>Logistic regression</td><td>0.197</td><td>23.5%</td><td>6.8%</td></tr>
+<tr><td>Random forest</td><td>0.451</td><td>83.7%</td><td>24.3%</td></tr>
+<tr><td>XGBoost · raw features</td><td>0.474</td><td>87.6%</td><td>25.4%</td></tr>
+<tr><td>XGBoost · engineered + anomaly</td><td>0.463</td><td>86.7%</td><td>25.2%</td></tr>
+</tbody></table></div><p class="fine">The engineered model was selected on validation, but the simpler XGBoost performed slightly better on the later test. The original model’s separate cost-tuned threshold flagged 12.7% of transactions, not 1%.</p></section>
+</main><footer><span>Manideep Pitla · Fraud Detection Workbench</span><span>Educational demo, not a payment decision system.</span></footer></div></body></html>
